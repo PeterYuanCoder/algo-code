@@ -80,3 +80,98 @@ public:
         }
     }
 };
+
+
+
+//202. 快乐数
+class Solution {
+public:
+
+    int Process(int x)
+    {
+        int sum = 0;
+        while (x)
+        {
+            sum += (x % 10) * (x % 10);
+            x = x / 10;
+        }
+        return sum;
+    }
+    bool isHappy(int n) {
+        int slow = n;
+        int fast = n;
+        do
+        {
+            slow = Process(slow);
+            fast = Process(fast);
+            fast = Process(fast);
+        } while (slow != fast);
+
+        if (fast == 1)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+};
+
+
+//11. 盛最多水的容器
+
+#include<algorithm>
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        int left = 0;
+        int right = height.size() - 1;
+        int area;
+        vector<int> arr;
+        int top = 0;
+        while (left < right)
+        {
+            arr.push_back(min(height[left], height[right]) * (right - left));
+            top++;
+            if (height[left] > height[right]) right--;
+            else left++;
+        }
+        int max_area = *max_element(arr.begin(), arr.end());
+        //std::max_element返回一段区间中的最大值，返回的类型是迭代器，所以我们要使用*进行解引用操作，包含头文件<algorithm>,OJ题不需要
+        return max_area;
+    }
+};
+
+
+//611. 有效三角形的个数
+
+class Solution {
+public:
+    int triangleNumber(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        int c = nums.size() - 1;
+
+        int count = 0;
+        while (c >= 2)
+        {
+            int right = c - 1;
+            int left = 0;
+            while (right > left)
+            {
+                if (nums[left] + nums[right] > nums[c])
+                {
+                    count += right - left;
+                    right--;
+                }
+                else
+                {
+                    left++;
+                }
+            }
+            c--;
+        }
+        return count;
+    }
+
+};
