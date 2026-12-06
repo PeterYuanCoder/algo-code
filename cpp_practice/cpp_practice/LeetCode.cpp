@@ -175,3 +175,77 @@ public:
     }
 
 };
+
+
+
+//LCR 179. 查找总价格为目标值的两个商品
+
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& price, int target) {
+        int left = 0;
+        int right = price.size() - 1;
+        while (right > left)
+        {
+            if (price[right] + price[left] > target)
+            {
+                right--;
+            }
+            else if (price[right] + price[left] < target)
+            {
+                left++;
+            }
+            else
+            {
+                //注意返回类型
+                return { price[left],price[right] };
+            }
+        }
+        return {};
+    }
+};
+
+
+//   15. 三数之和
+
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+
+        vector<vector<int>> ret;
+
+        //nums.sort();   vectot 没有sort成员函数 要使用迭代器的方式来排序
+        sort(nums.begin(), nums.end());
+        int n = nums.size();
+        for (int i = 0; i < n;)
+        {
+            if (nums[i] > 0) break;
+            int cur = -nums[i];
+            int left = i + 1;
+            int right = n - 1;
+            while (left < right)
+            {
+                int sum = nums[left] + nums[right];
+                if (sum > cur)
+                {
+                    right--;
+                }
+                else if (sum < cur)
+                {
+                    left++;
+                }
+                else {
+                    ret.push_back({ nums[i],nums[left],nums[right] });
+                    left++;
+                    right--;
+                    //注意判断越界情况
+                    while (left < right && nums[left] == nums[left - 1]) left++;
+                    while (right > left && nums[right] == nums[right + 1]) right--;
+                }
+            }
+            i++;
+            while (i < n && nums[i] == nums[i - 1]) i++;
+        }
+        return ret;
+    }
+};
